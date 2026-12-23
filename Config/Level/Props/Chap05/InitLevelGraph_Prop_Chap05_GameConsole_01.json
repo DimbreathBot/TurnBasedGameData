@@ -1,6 +1,53 @@
 {
-  "OnInitSequece": [],
+  "OnInitSequece": [
+    {
+      "TaskList": [
+        {
+          "$type": "RPG.GameCore.PropSwitchMaterial",
+          "TargetType": {
+            "$type": "RPG.GameCore.TargetFetchAdvPropEx"
+          },
+          "MatID": {
+            "IsDynamic": true,
+            "PostfixExpr": {
+              "OpCodes": "AQAR",
+              "FixedValues": [],
+              "DynamicHashes": [
+                1258897529
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
   "OnStartSequece": [
+    {
+      "TaskList": [
+        {
+          "$type": "RPG.GameCore.WaitGraphDynamicValueChange",
+          "Name": "MatID",
+          "OnChange": [
+            {
+              "$type": "RPG.GameCore.PropSwitchMaterial",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetFetchAdvPropEx"
+              },
+              "MatID": {
+                "IsDynamic": true,
+                "PostfixExpr": {
+                  "OpCodes": "AQAR",
+                  "FixedValues": [],
+                  "DynamicHashes": [
+                    1258897529
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "TaskList": [
         {
@@ -303,13 +350,14 @@
           },
           "OnEvent": [
             {
-              "$type": "RPG.GameCore.WaitSecond",
-              "WaitTime": {
-                "IsDynamic": false,
-                "FixedValue": {
-                  "Value": 0.25
-                }
-              }
+              "$type": "RPG.GameCore.WaitFrame"
+            },
+            {
+              "$type": "RPG.GameCore.StartPropInteractMode",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetFetchAdvPropEx"
+              },
+              "Mode": "UsePose02"
             },
             {
               "$type": "RPG.GameCore.ActiveVirtualCamera",
@@ -324,13 +372,6 @@
                 "BlendTime": 1
               },
               "KeepMainCameraRotation": true
-            },
-            {
-              "$type": "RPG.GameCore.StartPropInteractMode",
-              "TargetType": {
-                "$type": "RPG.GameCore.TargetFetchAdvPropEx"
-              },
-              "Mode": "UsePose02"
             },
             {
               "$type": "RPG.GameCore.SetCharacterVisible",
@@ -367,9 +408,6 @@
                   "Value": 0.75
                 }
               }
-            },
-            {
-              "$type": "RPG.GameCore.EndPropInteract"
             },
             {
               "$type": "EOOEFBKBECF",
@@ -511,6 +549,9 @@
                   }
                 }
               ]
+            },
+            {
+              "$type": "RPG.GameCore.EndPropInteract"
             },
             {
               "$type": "RPG.GameCore.TutorialTaskUnlock",
@@ -1268,6 +1309,38 @@
           ]
         }
       ]
+    },
+    {
+      "TaskList": [
+        {
+          "$type": "RPG.GameCore.WaitEntityEvent",
+          "EventName": {
+            "Value": "Clt_OnExitFiveDim"
+          },
+          "OnEvent": [
+            {
+              "$type": "RPG.GameCore.LockPlayerControl",
+              "LockCameraControl": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "TaskList": [
+        {
+          "$type": "RPG.GameCore.WaitEntityEvent",
+          "EventName": {
+            "Value": "Clt_OnExitGame"
+          },
+          "OnEvent": [
+            {
+              "$type": "RPG.GameCore.UnLockPlayerControl",
+              "UnLockCameraControl": false
+            }
+          ]
+        }
+      ]
     }
   ],
   "ValueSource": {
@@ -1315,6 +1388,10 @@
       {
         "$type": "RPG.GameCore.SharedFloat",
         "Key": "Loc_CurBButton"
+      },
+      {
+        "$type": "RPG.GameCore.SharedInt",
+        "Key": "MatID"
       }
     ]
   },

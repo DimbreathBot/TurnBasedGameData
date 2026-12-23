@@ -582,6 +582,7 @@
                       "SuccessTaskList": [
                         {
                           "$type": "RPG.GameCore.SetDynamicValue",
+                          "ContextScope": "TargetEntity",
                           "Value": {
                             "IsDynamic": false,
                             "FixedValue": {
@@ -651,26 +652,6 @@
                           "ModifierName": {
                             "Value": "MMonster_W5_Gluttony_00_Part1_Game"
                           }
-                        },
-                        {
-                          "$type": "RPG.GameCore.TriggerEffect",
-                          "TargetType": {
-                            "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
-                            "UniqueName": "W5_GluttonyPart01_00"
-                          },
-                          "EffectPath": "Effects/Eff_Prefab/Eff_Monster/Eff_W5_GluttonyPart01_00/Eff_Monster_W5_GluttonyPart01_00_ReAppear.prefab",
-                          "MinMutexTime": -1,
-                          "MinMutexType": "Entity"
-                        },
-                        {
-                          "$type": "RPG.GameCore.TriggerEffect",
-                          "TargetType": {
-                            "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
-                            "UniqueName": "W5_GluttonyPart02_00"
-                          },
-                          "EffectPath": "Effects/Eff_Prefab/Eff_Monster/Eff_W5_GluttonyPart02_00/Eff_Monster_W5_GluttonyPart02_00_ReAppear.prefab",
-                          "MinMutexTime": -1,
-                          "MinMutexType": "Entity"
                         }
                       ]
                     },
@@ -736,6 +717,24 @@
         "TargetType": "Caster"
       },
       "OnStart": [
+        {
+          "$type": "RPG.GameCore.PredicateTaskList",
+          "Predicate": {
+            "$type": "RPG.GameCore.ByCheckCustomValueBool",
+            "TargetType": {
+              "$type": "RPG.GameCore.TargetAlias",
+              "Alias": "Caster"
+            },
+            "Key": {
+              "Hash": -192728651
+            }
+          },
+          "SuccessTaskList": [
+            {
+              "$type": "JONKKMAJCAH"
+            }
+          ]
+        },
         {
           "$type": "RPG.GameCore.SetTargetUniqueName",
           "TargetType": {
@@ -1850,7 +1849,7 @@
             "Alias": "Caster"
           },
           "ModifierName": {
-            "Value": "MCommon_LockHPThresholdReached_Mark"
+            "Value": "MCommon_LockHPThresholdReached_Unique_Mark"
           }
         },
         {
@@ -2364,7 +2363,7 @@
                   }
                 },
                 {
-                  "$type": "RPG.GameCore.ForceKill",
+                  "$type": "RPG.GameCore.SetDieImmediately",
                   "TargetType": {
                     "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
                     "UniqueName": "W5_Gluttony_00_ElationTime"
@@ -2374,7 +2373,28 @@
                   "$type": "RPG.GameCore.ForceKill",
                   "TargetType": {
                     "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
+                    "UniqueName": "W5_Gluttony_00_ElationTime"
+                  }
+                },
+                {
+                  "$type": "RPG.GameCore.SetDieImmediately",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
                     "UniqueName": "W5_Gluttony_00_Shoot"
+                  }
+                },
+                {
+                  "$type": "RPG.GameCore.ForceKill",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
+                    "UniqueName": "W5_Gluttony_00_Shoot"
+                  }
+                },
+                {
+                  "$type": "RPG.GameCore.SetDieImmediately",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
+                    "UniqueName": "W5_Gluttony_00_Ultra"
                   }
                 },
                 {
@@ -2634,6 +2654,16 @@
                   },
                   "ModifierName": {
                     "Value": "MMonster_W5_Gluttony_01_ElationNoConsume"
+                  }
+                },
+                {
+                  "$type": "RPG.GameCore.AddModifier",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetAlias",
+                    "Alias": "Caster"
+                  },
+                  "ModifierName": {
+                    "Value": "MMonster_W5_Gluttony_01_BE_LifeController"
                   }
                 },
                 {
@@ -2988,6 +3018,10 @@
                           "Value": 60051
                         }
                       },
+                      "SpecifyCaster": {
+                        "$type": "RPG.GameCore.TargetAlias",
+                        "Alias": "LevelEntity"
+                      },
                       "Team": "TeamLight",
                       "TotalDamageTeam": "TeamLight",
                       "OnBattleEventCreate": [
@@ -3336,6 +3370,10 @@
                                   "Value": 60052
                                 }
                               },
+                              "SpecifyCaster": {
+                                "$type": "RPG.GameCore.TargetAlias",
+                                "Alias": "BattleEvent_60051"
+                              },
                               "OnBattleEventCreate": [
                                 {
                                   "$type": "RPG.GameCore.SetEntityVisible",
@@ -3356,6 +3394,10 @@
                                 "FixedValue": {
                                   "Value": 60053
                                 }
+                              },
+                              "SpecifyCaster": {
+                                "$type": "RPG.GameCore.TargetAlias",
+                                "Alias": "BattleEvent_60051"
                               },
                               "OnBattleEventCreate": [
                                 {
@@ -7585,6 +7627,15 @@
           }
         },
         {
+          "$type": "RPG.GameCore.ChangeTargetModifierEffectState",
+          "TargetType": {
+            "$type": "RPG.GameCore.TargetAlias",
+            "Alias": "Monster_W5_Gluttony_00_Part1_Game_Target"
+          },
+          "OnlyModifierEffects": false,
+          "IsHide": true
+        },
+        {
           "$type": "RPG.GameCore.SetEntityVisible",
           "TargetType": {
             "$type": "RPG.GameCore.TargetAlias",
@@ -7746,30 +7797,59 @@
           }
         },
         {
-          "$type": "RPG.GameCore.SetEntityVisible",
+          "$type": "RPG.GameCore.Retarget",
           "TargetType": {
             "$type": "RPG.GameCore.TargetAlias",
             "Alias": "Monster_W5_Gluttony_00_Part1_Game_Target"
           },
-          "Visible": true
-        },
-        {
-          "$type": "RPG.GameCore.TriggerAnimState",
-          "TargetType": {
-            "$type": "RPG.GameCore.TargetAlias",
-            "Alias": "Monster_W5_Gluttony_00_Part1_Game_Target"
-          },
-          "AnimLogicState": "Revive",
-          "AnimStateName": "Revive",
-          "ForceStart": true
-        },
-        {
-          "$type": "RPG.GameCore.TriggerEffect",
-          "TargetType": {
-            "$type": "RPG.GameCore.TargetAlias",
-            "Alias": "Monster_W5_Gluttony_00_Part1_Game_Target"
-          },
-          "EffectPath": "Effects/Eff_Prefab/Eff_Monster/Eff_W5_Gluttony_00/Eff_Monster_W5_Gluttony_00_Skill03_Highlight.prefab"
+          "IncludeLimbo": true,
+          "TaskList": [
+            {
+              "$type": "RPG.GameCore.SetEntityVisible",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ParamEntity"
+              },
+              "Visible": true
+            },
+            {
+              "$type": "RPG.GameCore.ChangeTargetModifierEffectState",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ParamEntity"
+              },
+              "OnlyModifierEffects": false
+            },
+            {
+              "$type": "RPG.GameCore.RemoveModifier",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ParamEntity"
+              },
+              "ModifierName": {
+                "Value": "MMonster_W5_Gluttony_00_Part1_Game_Target"
+              },
+              "MuteVisualStateRecover": true
+            },
+            {
+              "$type": "RPG.GameCore.TriggerAnimState",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ParamEntity"
+              },
+              "AnimLogicState": "Revive",
+              "AnimStateName": "Revive",
+              "ForceStart": true
+            },
+            {
+              "$type": "RPG.GameCore.TriggerEffect",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ParamEntity"
+              },
+              "EffectPath": "Effects/Eff_Prefab/Eff_Monster/Eff_W5_Gluttony_00/Eff_Monster_W5_Gluttony_00_Skill03_Highlight.prefab"
+            }
+          ]
         },
         {
           "$type": "RPG.GameCore.RemoveModifier",
@@ -9972,7 +10052,7 @@
                       "$type": "RPG.GameCore.TargetAlias",
                       "Alias": "Monster_W5_Gluttony_00_Part2_Game_Target"
                     },
-                    "AliveStateMask": "Mask_AliveOnly"
+                    "AliveStateMask": "Bit_Alive"
                   }
                 ]
               },
@@ -10234,7 +10314,7 @@
                       "$type": "RPG.GameCore.TargetAlias",
                       "Alias": "Monster_W5_Gluttony_00_Part2_Game_Target"
                     },
-                    "AliveStateMask": "Mask_AliveOnly"
+                    "AliveStateMask": "Bit_Alive"
                   },
                   "SuccessTaskList": [
                     {
@@ -10326,7 +10406,7 @@
               "$type": "RPG.GameCore.TargetAlias",
               "Alias": "Monster_W5_Gluttony_00_Part2_Game_Target"
             },
-            "AliveStateMask": "Mask_AliveOnly"
+            "AliveStateMask": "Bit_Alive"
           },
           "SuccessTaskList": [
             {
@@ -11975,7 +12055,7 @@
                       "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
                       "UniqueName": "W5_Gluttony_00"
                     },
-                    "AliveStateMask": "Mask_AliveOnly"
+                    "AliveStateMask": "Bit_Alive"
                   },
                   {
                     "$type": "RPG.GameCore.ByIsContainModifier",
@@ -12520,8 +12600,7 @@
           }
         },
         {
-          "$type": "RPG.GameCore.WaitTimelineFinish",
-          "TimelineName": "Monster_5035010_Skill07_01_Timeline"
+          "$type": "RPG.GameCore.WaitSkillPerformAbilityFinish"
         },
         {
           "$type": "RPG.GameCore.RemoveEffect",
@@ -12742,6 +12821,14 @@
         "TargetType": "Caster"
       },
       "OnStart": [
+        {
+          "$type": "RPG.GameCore.SetTargetCustomAssetPreloadState",
+          "GroupName": "Elation_ResultUI_Gluttony",
+          "PathList": [
+            "UI/Battle/BattleElationCutinResultGluttonyDialog.prefab"
+          ],
+          "Immediately": true
+        },
         {
           "$type": "RPG.GameCore.SetTargetCrossHairVisible",
           "TargetType": {
@@ -15815,7 +15902,8 @@
     },
     "MMonster_W5_Gluttony_00_Part1_Game": {
       "BehaviorFlagList": [
-        "ListenBattleEventSkill"
+        "ListenBattleEventSkill",
+        "STAT_AITargetLowerPriority"
       ],
       "_CallbackList": [
         {
@@ -15860,6 +15948,7 @@
             },
             {
               "$type": "RPG.GameCore.SetDynamicValue",
+              "ContextScope": "TargetEntity",
               "Value": {
                 "IsDynamic": false,
                 "FixedValue": {
@@ -15994,6 +16083,7 @@
                 "DynamicKey": {
                   "Value": "HandDie"
                 },
+                "ContextScope": "TargetEntity",
                 "CompareType": "Equal",
                 "CompareValue": {
                   "IsDynamic": false,
@@ -16009,6 +16099,76 @@
                     "$type": "RPG.GameCore.TargetAlias",
                     "Alias": "Monster_W5_Gluttony_00_Part1_Game_Cup"
                   }
+                },
+                {
+                  "$type": "RPG.GameCore.ForceKill",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetAlias",
+                    "Alias": "Monster_W5_Gluttony_00_Part1_Game_Cup"
+                  },
+                  "CanOverkill": false
+                },
+                {
+                  "$type": "RPG.GameCore.RemoveModifier",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetAlias",
+                    "Alias": "Monster_W5_Gluttony_00_Part1_Game_Target"
+                  },
+                  "ModifierName": {
+                    "Value": "MMonster_W5_Gluttony_00_Part1_Game_Target"
+                  }
+                },
+                {
+                  "$type": "RPG.GameCore.RemoveModifier",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
+                    "UniqueName": "W5_GluttonyPart01_00"
+                  },
+                  "ModifierName": {
+                    "Value": "MMonster_W5_Gluttony_00_Unselectable"
+                  }
+                },
+                {
+                  "$type": "RPG.GameCore.RemoveModifier",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
+                    "UniqueName": "W5_GluttonyPart02_00"
+                  },
+                  "ModifierName": {
+                    "Value": "MMonster_W5_Gluttony_00_Unselectable"
+                  }
+                },
+                {
+                  "$type": "RPG.GameCore.ModifyDefaultTeamFormation",
+                  "FormationWidthMin": {
+                    "IsDynamic": false,
+                    "FixedValue": {
+                      "Value": 0
+                    }
+                  },
+                  "FormationWidthMax": {
+                    "IsDynamic": false,
+                    "FixedValue": {
+                      "Value": 12
+                    }
+                  },
+                  "TeamCenter": {
+                    "$type": "RPG.GameCore.TargetAlias",
+                    "Alias": "ModifierOwnerEntity"
+                  },
+                  "ExtraConfig": [
+                    {},
+                    {
+                      "LocalZOffsetFixed": 5.08,
+                      "CentralXOffset": -5.32
+                    },
+                    {},
+                    {
+                      "LocalZOffsetFixed": 5.08,
+                      "CentralXOffset": 4.84
+                    },
+                    {}
+                  ]
                 }
               ],
               "FailedTaskList": [
@@ -16018,86 +16178,91 @@
                     "$type": "RPG.GameCore.TargetAlias",
                     "Alias": "Monster_W5_Gluttony_00_Part1_Game_Cup"
                   },
+                  "OnlyAlive": false,
                   "PhaseName": "PhaseDie",
                   "PhaseAnimConfig": {
                     "StandBy": "Skill03_Loop",
-                    "Hit": "Skill03_Spread",
-                    "HitH": "Skill03_Spread",
+                    "ModifierBehaviorVisuals": [
+                      {
+                        "Flag": "Break",
+                        "ModifierBehaviorVisualPriority": "MonsterStanceBreak",
+                        "AnimOccur": "Skill03_Hit_H",
+                        "AnimLoop": "Skill03_Loop",
+                        "AnimRecover": "Stagger_Recover",
+                        "AnimOccurTransition": 0,
+                        "RepeatOccurAnimWhenBeHitNormalizedTime": 0.7,
+                        "ForecHitH": true,
+                        "ReactionAnims": {
+                          "$type": "RPG.GameCore.CharacterReactionAnimConfig",
+                          "HitH": "Skill03_Hit_H",
+                          "HitFlyRecover": "Hit_Fly_Recover_Break"
+                        }
+                      },
+                      {
+                        "Flag": "STAT_CTRL_Stun",
+                        "ModifierBehaviorVisualPriority": "Stun",
+                        "AnimOccur": "Skill03_Hit_H",
+                        "AnimLoop": "Skill03_Loop",
+                        "AnimRecover": "Stun_Recover",
+                        "AnimOccurTransition": 0,
+                        "AnimLoopTransition": 0,
+                        "AnimRecoverTransition": 0,
+                        "RepeatOccurAnimWhenBeHitNormalizedTime": 0.7,
+                        "ReactionAnims": {
+                          "$type": "RPG.GameCore.CharacterReactionAnimConfig",
+                          "Hit": "Skill03_Hit",
+                          "HitH": "Skill03_Hit_H",
+                          "HitFlyRecover": "Hit_Fly_Recover_Stun"
+                        },
+                        "EmoAnimName": "Emo_Stun"
+                      },
+                      {
+                        "Flag": "STAT_Confine",
+                        "ModifierBehaviorVisualPriority": "Confine",
+                        "AnimOccur": "Skill03_Hit_H",
+                        "AnimLoop": "Skill03_Loop",
+                        "AnimRecover": "Hit_Fly_Recover",
+                        "AnimOccurTransition": 0,
+                        "AnimSpeedFactor": 0.25,
+                        "AnimSpeedTransitTimeRange": 1,
+                        "ForecHitH": true,
+                        "ReactionAnims": {
+                          "$type": "RPG.GameCore.CharacterReactionAnimConfig",
+                          "FlyHit": "Skill03_Hit"
+                        },
+                        "FloatingHeight": 1.5,
+                        "FloatingRiseDuration": 0.5,
+                        "FloatingFallDuration": 0.1,
+                        "DisableLookAtIK": true,
+                        "SpecialCharacterForbidVisualState": true
+                      }
+                    ],
+                    "Hit": "Skill03_Hit",
+                    "HitH": "Skill03_Hit_H",
                     "Die": "Die_Spread",
                     "DieHit": "Die_Spread",
                     "DieLimbo": "Die_Spread"
                   }
-                }
-              ]
-            },
-            {
-              "$type": "RPG.GameCore.ForceKill",
-              "TargetType": {
-                "$type": "RPG.GameCore.TargetAlias",
-                "Alias": "Monster_W5_Gluttony_00_Part1_Game_Cup"
-              },
-              "CanOverkill": false
-            },
-            {
-              "$type": "RPG.GameCore.RemoveModifier",
-              "TargetType": {
-                "$type": "RPG.GameCore.TargetAlias",
-                "Alias": "Monster_W5_Gluttony_00_Part1_Game_Target"
-              },
-              "ModifierName": {
-                "Value": "MMonster_W5_Gluttony_00_Part1_Game_Target"
-              }
-            },
-            {
-              "$type": "RPG.GameCore.RemoveModifier",
-              "TargetType": {
-                "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
-                "UniqueName": "W5_GluttonyPart01_00"
-              },
-              "ModifierName": {
-                "Value": "MMonster_W5_Gluttony_00_Unselectable"
-              }
-            },
-            {
-              "$type": "RPG.GameCore.RemoveModifier",
-              "TargetType": {
-                "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
-                "UniqueName": "W5_GluttonyPart02_00"
-              },
-              "ModifierName": {
-                "Value": "MMonster_W5_Gluttony_00_Unselectable"
-              }
-            },
-            {
-              "$type": "RPG.GameCore.ModifyDefaultTeamFormation",
-              "FormationWidthMin": {
-                "IsDynamic": false,
-                "FixedValue": {
-                  "Value": 0
-                }
-              },
-              "FormationWidthMax": {
-                "IsDynamic": false,
-                "FixedValue": {
-                  "Value": 12
-                }
-              },
-              "TeamCenter": {
-                "$type": "RPG.GameCore.TargetAlias",
-                "Alias": "ModifierOwnerEntity"
-              },
-              "ExtraConfig": [
-                {},
-                {
-                  "LocalZOffsetFixed": 5.08,
-                  "CentralXOffset": -5.32
                 },
-                {},
                 {
-                  "LocalZOffsetFixed": 5.08,
-                  "CentralXOffset": 4.84
+                  "$type": "RPG.GameCore.ForceKill",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetAlias",
+                    "Alias": "Monster_W5_Gluttony_00_Part1_Game_Cup"
+                  },
+                  "AbortUnusedInsertAbility": true
                 },
-                {}
+                {
+                  "$type": "RPG.GameCore.AddModifier",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetAlias",
+                    "Alias": "ModifierOwnerEntity"
+                  },
+                  "AliveOnly": false,
+                  "ModifierName": {
+                    "Value": "MMonster_W5_Gluttony_00_Part1_Game_CupCleanup"
+                  }
+                }
               ]
             }
           ]
@@ -16474,6 +16639,7 @@
           "CallbackConfig": [
             {
               "$type": "RPG.GameCore.SetDynamicValue",
+              "ContextScope": "TargetEntity",
               "Value": {
                 "IsDynamic": false,
                 "FixedValue": {
@@ -16536,26 +16702,6 @@
             },
             {
               "$type": "RPG.GameCore.RemoveSelfModifier"
-            },
-            {
-              "$type": "RPG.GameCore.TriggerEffect",
-              "TargetType": {
-                "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
-                "UniqueName": "W5_GluttonyPart01_00"
-              },
-              "EffectPath": "Effects/Eff_Prefab/Eff_Monster/Eff_W5_GluttonyPart01_00/Eff_Monster_W5_GluttonyPart01_00_ReAppear.prefab",
-              "MinMutexTime": -1,
-              "MinMutexType": "Entity"
-            },
-            {
-              "$type": "RPG.GameCore.TriggerEffect",
-              "TargetType": {
-                "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
-                "UniqueName": "W5_GluttonyPart02_00"
-              },
-              "EffectPath": "Effects/Eff_Prefab/Eff_Monster/Eff_W5_GluttonyPart02_00/Eff_Monster_W5_GluttonyPart02_00_ReAppear.prefab",
-              "MinMutexTime": -1,
-              "MinMutexType": "Entity"
             }
           ]
         },
@@ -16907,11 +17053,197 @@
         }
       ]
     },
+    "MMonster_W5_Gluttony_00_Part1_Game_CupCleanup": {
+      "_CallbackList": [
+        {
+          "Event": "OnDestroy",
+          "CallbackConfig": [
+            {
+              "$type": "RPG.GameCore.RemoveModifier",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "Monster_W5_Gluttony_00_Part1_Game_Target"
+              },
+              "ModifierName": {
+                "Value": "MMonster_W5_Gluttony_00_Part1_Game_Target"
+              }
+            },
+            {
+              "$type": "RPG.GameCore.RemoveModifier",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
+                "UniqueName": "W5_GluttonyPart01_00"
+              },
+              "ModifierName": {
+                "Value": "MMonster_W5_Gluttony_00_Unselectable"
+              }
+            },
+            {
+              "$type": "RPG.GameCore.RemoveModifier",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
+                "UniqueName": "W5_GluttonyPart02_00"
+              },
+              "ModifierName": {
+                "Value": "MMonster_W5_Gluttony_00_Unselectable"
+              }
+            },
+            {
+              "$type": "RPG.GameCore.ModifyDefaultTeamFormation",
+              "FormationWidthMin": {
+                "IsDynamic": false,
+                "FixedValue": {
+                  "Value": 0
+                }
+              },
+              "FormationWidthMax": {
+                "IsDynamic": false,
+                "FixedValue": {
+                  "Value": 12
+                }
+              },
+              "TeamCenter": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ModifierOwnerEntity"
+              },
+              "ExtraConfig": [
+                {},
+                {
+                  "LocalZOffsetFixed": 5.08,
+                  "CentralXOffset": -5.32
+                },
+                {},
+                {
+                  "LocalZOffsetFixed": 5.08,
+                  "CentralXOffset": 4.84
+                },
+                {}
+              ]
+            },
+            {
+              "$type": "RPG.GameCore.PredicateTaskList",
+              "Predicate": {
+                "$type": "RPG.GameCore.ByCompareDynamicValue",
+                "TargetType": {
+                  "$type": "RPG.GameCore.TargetAlias",
+                  "Alias": "ModifierOwnerEntity"
+                },
+                "DynamicKey": {
+                  "Value": "HandDie"
+                },
+                "ContextScope": "TargetEntity",
+                "CompareType": "Equal",
+                "CompareValue": {
+                  "IsDynamic": false,
+                  "FixedValue": {
+                    "Value": 1
+                  }
+                }
+              },
+              "SuccessTaskList": [
+                {
+                  "$type": "RPG.GameCore.TriggerEffect",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
+                    "UniqueName": "W5_GluttonyPart01_00"
+                  },
+                  "EffectPath": "Effects/Eff_Prefab/Eff_Monster/Eff_W5_GluttonyPart01_00/Eff_Monster_W5_GluttonyPart01_00_ReAppear.prefab",
+                  "MinMutexTime": -1,
+                  "MinMutexType": "Entity"
+                },
+                {
+                  "$type": "RPG.GameCore.TriggerEffect",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetFetchUniqueNameEntity",
+                    "UniqueName": "W5_GluttonyPart02_00"
+                  },
+                  "EffectPath": "Effects/Eff_Prefab/Eff_Monster/Eff_W5_GluttonyPart02_00/Eff_Monster_W5_GluttonyPart02_00_ReAppear.prefab",
+                  "MinMutexTime": -1,
+                  "MinMutexType": "Entity"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Event": "OnStack",
+          "CallbackConfig": [
+            {
+              "$type": "RPG.GameCore.PredicateTaskList",
+              "Predicate": {
+                "$type": "RPG.GameCore.ByCompareTargetCount",
+                "TargetType": {
+                  "$type": "RPG.GameCore.TargetSequence",
+                  "Sequence": [
+                    {
+                      "$type": "RPG.GameCore.TargetAlias",
+                      "Alias": "Monster_W5_Gluttony_00_Part1_Game_Cup"
+                    },
+                    {
+                      "$type": "RPG.GameCore.TargetFilterAliveState",
+                      "Mask": "Mask_AliveOrLimbo"
+                    }
+                  ]
+                },
+                "Number": {
+                  "IsDynamic": false,
+                  "FixedValue": {
+                    "Value": 0
+                  }
+                },
+                "CompareType": "Equal"
+              },
+              "SuccessTaskList": [
+                {
+                  "$type": "RPG.GameCore.RemoveSelfModifier"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Event": "OnListenCharacterDie",
+          "CallbackConfig": [
+            {
+              "$type": "RPG.GameCore.PredicateTaskList",
+              "Predicate": {
+                "$type": "RPG.GameCore.ByCompareTargetCount",
+                "TargetType": {
+                  "$type": "RPG.GameCore.TargetSequence",
+                  "Sequence": [
+                    {
+                      "$type": "RPG.GameCore.TargetAlias",
+                      "Alias": "Monster_W5_Gluttony_00_Part1_Game_Cup"
+                    },
+                    {
+                      "$type": "RPG.GameCore.TargetFilterAliveState",
+                      "Mask": "Mask_AliveOrLimbo"
+                    }
+                  ]
+                },
+                "Number": {
+                  "IsDynamic": false,
+                  "FixedValue": {
+                    "Value": 0
+                  }
+                },
+                "CompareType": "Equal"
+              },
+              "SuccessTaskList": [
+                {
+                  "$type": "RPG.GameCore.RemoveSelfModifier"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "MMonster_W5_Gluttony_00_Part1_Game_Target": {
       "BehaviorFlagList": [
         "AlwaysSuccess",
         "STAT_CTRL",
-        "STAT_Stun_Effect",
+        "STAT_CTRL_Stun",
         "DisableAction",
         "Stealth",
         "STAT_ForceControl"
@@ -16923,6 +17255,22 @@
         "IsShowInAvatarPanel": true
       },
       "_CallbackList": [
+        {
+          "Event": "OnCreate",
+          "CallbackConfig": [
+            {
+              "$type": "RPG.GameCore.RemoveModifierByBehaviorFlag",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ModifierOwnerEntity"
+              },
+              "ModifierBehaviorFlags": [
+                "AttackSign",
+                "TeamAction"
+              ]
+            }
+          ]
+        },
         {
           "Event": "OnDestroy",
           "CallbackConfig": [
@@ -17028,6 +17376,14 @@
                 "$type": "RPG.GameCore.TargetAlias",
                 "Alias": "ModifierOwnerEntity"
               }
+            },
+            {
+              "$type": "RPG.GameCore.LockTargetActionDelay",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ModifierOwnerEntity"
+              },
+              "Lock": false
             }
           ]
         },
@@ -17042,6 +17398,13 @@
                 "Alias": "ModifierOwnerEntity"
               },
               "ActionState": false
+            },
+            {
+              "$type": "RPG.GameCore.LockTargetActionDelay",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ModifierOwnerEntity"
+              }
             }
           ]
         },
@@ -17072,6 +17435,16 @@
       ]
     },
     "MMonster_W5_Gluttony_00_Part1_Game_Reveal": {},
+    "MMonster_W5_Gluttony_00_Part1_Game_AIPriority": {
+      "BehaviorFlagList": [
+        "STAT_AITargetHigherPriority"
+      ]
+    },
+    "MMonster_W5_Gluttony_00_Part1_Game_AILowPriority": {
+      "BehaviorFlagList": [
+        "STAT_AITargetLowerPriority"
+      ]
+    },
     "MMonster_W5_Gluttony_00_Part1_Game_Cup": {
       "BehaviorFlagList": [
         "Deathrattle",
@@ -17088,6 +17461,16 @@
                 "Alias": "ModifierOwnerEntity"
               },
               "EffectPath": "Effects/Eff_Prefab/Eff_Monster/Eff_W5_GluttonyPart01_00/Eff_Monster_W5_GluttonyPart01_00_Skill03_Hand_01.prefab"
+            },
+            {
+              "$type": "RPG.GameCore.AddModifier",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ModifierOwnerEntity"
+              },
+              "ModifierName": {
+                "Value": "MMonster_W5_Gluttony_00_Part1_Game_AIPriority"
+              }
             }
           ]
         },
@@ -17229,6 +17612,62 @@
               "ModifierName": {
                 "Value": "MMonster_W5_Gluttony_00_Part1_Game_Cup_FloatMessage"
               }
+            },
+            {
+              "$type": "RPG.GameCore.RemoveModifier",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetSequence",
+                "Sequence": [
+                  {
+                    "$type": "RPG.GameCore.TargetAlias",
+                    "Alias": "Monster_W5_Gluttony_00_Part1_Game_Cup"
+                  },
+                  {
+                    "$type": "RPG.GameCore.TargetFilter",
+                    "Predicate": {
+                      "$type": "RPG.GameCore.ByIsContainModifier",
+                      "TargetType": {
+                        "$type": "RPG.GameCore.TargetAlias",
+                        "Alias": "ParamEntity"
+                      },
+                      "ModifierName": {
+                        "Value": "MMonster_W5_Gluttony_00_Part1_Game_Deathrattle"
+                      }
+                    }
+                  }
+                ]
+              },
+              "ModifierName": {
+                "Value": "MMonster_W5_Gluttony_00_Part1_Game_AIPriority"
+              }
+            },
+            {
+              "$type": "RPG.GameCore.AddModifier",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetSequence",
+                "Sequence": [
+                  {
+                    "$type": "RPG.GameCore.TargetAlias",
+                    "Alias": "Monster_W5_Gluttony_00_Part1_Game_Cup"
+                  },
+                  {
+                    "$type": "RPG.GameCore.TargetFilter",
+                    "Predicate": {
+                      "$type": "RPG.GameCore.ByIsContainModifier",
+                      "TargetType": {
+                        "$type": "RPG.GameCore.TargetAlias",
+                        "Alias": "ParamEntity"
+                      },
+                      "ModifierName": {
+                        "Value": "MMonster_W5_Gluttony_00_Part1_Game_Deathrattle"
+                      }
+                    }
+                  }
+                ]
+              },
+              "ModifierName": {
+                "Value": "MMonster_W5_Gluttony_00_Part1_Game_AILowPriority"
+              }
             }
           ]
         }
@@ -17327,6 +17766,16 @@
                 "Alias": "ModifierOwnerEntity"
               },
               "EffectPath": "Effects/Eff_Prefab/Eff_Monster/Eff_W5_GluttonyPart01_00/Eff_Monster_W5_GluttonyPart01_00_Skill03_Hand_01.prefab"
+            },
+            {
+              "$type": "RPG.GameCore.AddModifier",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ModifierOwnerEntity"
+              },
+              "ModifierName": {
+                "Value": "MMonster_W5_Gluttony_00_Part1_Game_AIPriority"
+              }
             }
           ]
         },
@@ -17358,6 +17807,31 @@
               "OwnerAliveState": "Mask_AliveOrLimbo",
               "TargetAliveState": "Mask_AliveOrLimbo",
               "ShowInActionBar": true
+            }
+          ]
+        },
+        {
+          "Event": "OnAfterBeingAttacked",
+          "CallbackConfig": [
+            {
+              "$type": "RPG.GameCore.RemoveModifier",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ModifierOwnerEntity"
+              },
+              "ModifierName": {
+                "Value": "MMonster_W5_Gluttony_00_Part1_Game_AIPriority"
+              }
+            },
+            {
+              "$type": "RPG.GameCore.AddModifier",
+              "TargetType": {
+                "$type": "RPG.GameCore.TargetAlias",
+                "Alias": "ModifierOwnerEntity"
+              },
+              "ModifierName": {
+                "Value": "MMonster_W5_Gluttony_00_Part1_Game_AILowPriority"
+              }
             }
           ]
         }

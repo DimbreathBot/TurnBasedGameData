@@ -1848,6 +1848,28 @@
                   "Case": {
                     "IsDynamic": false,
                     "FixedValue": {
+                      "Value": 11512
+                    }
+                  },
+                  "TaskList": [
+                    {
+                      "$type": "RPG.GameCore.SetTeamFormation",
+                      "FormationTarget": {
+                        "$type": "RPG.GameCore.TargetAlias",
+                        "Alias": "SkillTargetEntityList"
+                      },
+                      "CustomFormationName": "8009_SkillTargetPos_RobinServant",
+                      "CustomCenterTargetType": {
+                        "$type": "RPG.GameCore.TargetAlias",
+                        "Alias": "Caster"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "Case": {
+                    "IsDynamic": false,
+                    "FixedValue": {
                       "Value": 11413
                     }
                   },
@@ -2474,6 +2496,16 @@
                       "$type": "RPG.GameCore.AddModifier",
                       "TargetType": {
                         "$type": "RPG.GameCore.TargetAlias",
+                        "Alias": "Caster"
+                      },
+                      "ModifierName": {
+                        "Value": "MAvatar_Player_40_Rank01_InsertActionSave"
+                      }
+                    },
+                    {
+                      "$type": "RPG.GameCore.AddModifier",
+                      "TargetType": {
+                        "$type": "RPG.GameCore.TargetAlias",
                         "Alias": "ParamEntity"
                       },
                       "ModifierName": {
@@ -2588,6 +2620,11 @@
                               "ModifierName": {
                                 "Value": "MAvatar_Player_40_Rank01_InsertActionSave"
                               }
+                            }
+                          ],
+                          "PJGLPMGOLPK": [
+                            {
+                              "Value": "Player_40_Ultra_ElationSkill"
                             }
                           ],
                           "CKLLHFKPACB": {
@@ -4792,7 +4829,58 @@
           "Event": "OnListenAllowAction",
           "CallbackConfig": [
             {
-              "$type": "RPG.GameCore.RemoveSelfModifier"
+              "$type": "RPG.GameCore.PredicateTaskList",
+              "Predicate": {
+                "$type": "RPG.GameCore.ByAnd",
+                "PredicateList": [
+                  {
+                    "$type": "RPG.GameCore.ByAny",
+                    "PredicateList": [
+                      {
+                        "$type": "RPG.GameCore.ByCheckInsertAction",
+                        "CasterIs": {
+                          "$type": "RPG.GameCore.TargetAlias",
+                          "Alias": "ModifierOwnerEntity"
+                        },
+                        "CustomTagIs": "Player_40_Ultra_ElationSkill",
+                        "ActionTypeIs": "Normal"
+                      },
+                      {
+                        "$type": "RPG.GameCore.ByCheckInsertAction",
+                        "Selection": "All",
+                        "CasterIs": {
+                          "$type": "RPG.GameCore.TargetAlias",
+                          "Alias": "ModifierOwnerEntity"
+                        },
+                        "CustomTagIs": "Player_40_Ultra_ElationSkill",
+                        "ActionTypeIs": "Normal"
+                      }
+                    ],
+                    "Inverse": true
+                  },
+                  {
+                    "$type": "RPG.GameCore.ByIsInElationTime",
+                    "Inverse": true
+                  },
+                  {
+                    "$type": "RPG.GameCore.ByCompareTarget",
+                    "TargetType": {
+                      "$type": "RPG.GameCore.TargetAlias",
+                      "Alias": "ParamEntity"
+                    },
+                    "CompareType": {
+                      "$type": "RPG.GameCore.TargetAlias",
+                      "Alias": "Elation_BE"
+                    },
+                    "Inverse": true
+                  }
+                ]
+              },
+              "SuccessTaskList": [
+                {
+                  "$type": "RPG.GameCore.RemoveSelfModifier"
+                }
+              ]
             }
           ]
         },
@@ -4802,10 +4890,35 @@
             {
               "$type": "RPG.GameCore.PredicateTaskList",
               "Predicate": {
-                "$type": "RPG.GameCore.ByCurrentSkillType",
-                "SkillType": "Elation"
+                "$type": "RPG.GameCore.ByAnd",
+                "PredicateList": [
+                  {
+                    "$type": "RPG.GameCore.ByCurrentSkillType",
+                    "SkillType": "Elation"
+                  },
+                  {
+                    "$type": "RPG.GameCore.ByCheckInsertAction",
+                    "Selection": "Executing",
+                    "CasterIs": {
+                      "$type": "RPG.GameCore.TargetAlias",
+                      "Alias": "ModifierOwnerEntity"
+                    },
+                    "CustomTagIs": "Player_40_Ultra_ElationSkill",
+                    "ActionTypeIs": "Normal"
+                  }
+                ]
               },
               "SuccessTaskList": [
+                {
+                  "$type": "RPG.GameCore.RemoveModifier",
+                  "TargetType": {
+                    "$type": "RPG.GameCore.TargetAlias",
+                    "Alias": "Caster"
+                  },
+                  "ModifierName": {
+                    "Value": "MAvatar_Player_40_Rank01_InsertActionSave"
+                  }
+                },
                 {
                   "$type": "RPG.GameCore.RemoveSelfModifier"
                 }
@@ -4831,7 +4944,50 @@
           "Event": "OnListenAllowAction",
           "CallbackConfig": [
             {
-              "$type": "RPG.GameCore.RemoveSelfModifier"
+              "$type": "RPG.GameCore.PredicateTaskList",
+              "Predicate": {
+                "$type": "RPG.GameCore.ByAnd",
+                "PredicateList": [
+                  {
+                    "$type": "RPG.GameCore.ByAny",
+                    "PredicateList": [
+                      {
+                        "$type": "RPG.GameCore.ByCheckInsertAction",
+                        "CustomTagIs": "Player_40_Ultra_ElationSkill",
+                        "ActionTypeIs": "Normal"
+                      },
+                      {
+                        "$type": "RPG.GameCore.ByCheckInsertAction",
+                        "Selection": "All",
+                        "CustomTagIs": "Player_40_Ultra_ElationSkill",
+                        "ActionTypeIs": "Normal"
+                      }
+                    ],
+                    "Inverse": true
+                  },
+                  {
+                    "$type": "RPG.GameCore.ByIsInElationTime",
+                    "Inverse": true
+                  },
+                  {
+                    "$type": "RPG.GameCore.ByCompareTarget",
+                    "TargetType": {
+                      "$type": "RPG.GameCore.TargetAlias",
+                      "Alias": "ParamEntity"
+                    },
+                    "CompareType": {
+                      "$type": "RPG.GameCore.TargetAlias",
+                      "Alias": "Elation_BE"
+                    },
+                    "Inverse": true
+                  }
+                ]
+              },
+              "SuccessTaskList": [
+                {
+                  "$type": "RPG.GameCore.RemoveSelfModifier"
+                }
+              ]
             }
           ]
         },
@@ -5034,6 +5190,11 @@
                               "ModifierName": {
                                 "Value": "MAvatar_Player_40_Rank01_InsertActionSave"
                               }
+                            }
+                          ],
+                          "PJGLPMGOLPK": [
+                            {
+                              "Value": "Player_40_Ultra_ElationSkill"
                             }
                           ],
                           "CKLLHFKPACB": {

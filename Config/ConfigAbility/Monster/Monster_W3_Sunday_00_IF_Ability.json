@@ -9185,6 +9185,9 @@
     {
       "Modifiers": {
         "MMonster_W3_Sunday_00_IF_EX02_Boss": {
+          "BehaviorFlagList": [
+            "CustomEvent_MonsterChangePhaseTrigger"
+          ],
           "_CallbackList": [
             {
               "Event": "OnStack",
@@ -9270,46 +9273,77 @@
               ]
             },
             {
-              "Event": "OnHPChange",
+              "Event": "OnCustomEvent",
               "CallbackConfig": [
                 {
                   "$type": "RPG.GameCore.PredicateTaskList",
                   "Predicate": {
-                    "$type": "RPG.GameCore.ByCompareHPRatio",
-                    "TargetType": {
-                      "$type": "RPG.GameCore.TargetAlias",
-                      "Alias": "ModifierOwnerEntity"
-                    },
-                    "CompareType": "Equal",
-                    "CompareValue": {
-                      "IsDynamic": false,
-                      "FixedValue": {
-                        "Value": 1
+                    "$type": "RPG.GameCore.ByAnd",
+                    "PredicateList": [
+                      {
+                        "$type": "RPG.GameCore.ByCompareModifierCustomEvent",
+                        "EventType": {
+                          "EnumIndex": 4,
+                          "Value": 8
+                        }
+                      },
+                      {
+                        "$type": "RPG.GameCore.ByCompareTarget",
+                        "TargetType": {
+                          "$type": "RPG.GameCore.TargetAlias",
+                          "Alias": "ParamEntity"
+                        },
+                        "CompareType": {
+                          "$type": "RPG.GameCore.TargetAlias",
+                          "Alias": "ModifierOwnerEntity"
+                        }
                       }
-                    }
+                    ]
                   },
                   "SuccessTaskList": [
                     {
-                      "$type": "RPG.GameCore.AddModifier",
+                      "$type": "RPG.GameCore.Retarget",
                       "TargetType": {
                         "$type": "RPG.GameCore.TargetAlias",
                         "Alias": "CasterSummonedMinions"
                       },
-                      "ModifierName": {
-                        "Value": "Monster_W3_SundayPart_00_IF_EX02_DamageReduce"
+                      "Predicate": {
+                        "$type": "RPG.GameCore.ByIsContainModifier",
+                        "TargetType": {
+                          "$type": "RPG.GameCore.TargetAlias",
+                          "Alias": "ParamEntity"
+                        },
+                        "ModifierName": {
+                          "Value": "Monster_W3_SundayPart_00_IF_EX02_DamageReduce"
+                        },
+                        "Inverse": true
                       },
-                      "DynamicValues": {
-                        "MDF_PropertyValue": {
-                          "IsDynamic": true,
-                          "PostfixExpr": {
-                            "OpCodes": "AQAR",
-                            "FixedValues": [],
-                            "DynamicHashes": [
-                              541533574
-                            ]
+                      "IncludeLimbo": true,
+                      "TaskList": [
+                        {
+                          "$type": "RPG.GameCore.AddModifier",
+                          "TargetType": {
+                            "$type": "RPG.GameCore.TargetAlias",
+                            "Alias": "ParamEntity"
+                          },
+                          "AliveOnly": false,
+                          "ModifierName": {
+                            "Value": "Monster_W3_SundayPart_00_IF_EX02_DamageReduce"
+                          },
+                          "DynamicValues": {
+                            "MDF_PropertyValue": {
+                              "IsDynamic": true,
+                              "PostfixExpr": {
+                                "OpCodes": "AQAR",
+                                "FixedValues": [],
+                                "DynamicHashes": [
+                                  541533574
+                                ]
+                              }
+                            }
                           }
                         }
-                      }
+                      ]
                     }
                   ]
                 }
